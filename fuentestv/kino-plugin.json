@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "apiVersion": 6,
   "entry": "plugin.js",
+  "icon": "icon.png",
   "description": "Películas y series en español latino, castellano y subtitulado en HD por enlace directo.",
   "author": "EdgarLeonArchuleta19",
   "hosts": [

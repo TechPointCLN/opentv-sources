@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "apiVersion": 6,
   "entry": "plugin.js",
+  "icon": "icon.png",
   "description": "Anime en español latino y subtitulado en HD por enlace directo HLS (multi-espejo sin servidor).",
   "author": "EdgarLeonArchuleta19",
   "hosts": [
