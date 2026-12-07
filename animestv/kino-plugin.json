@@ -1,0 +1,27 @@
+{
+  "id": "animestv",
+  "name": "AnimesTV",
+  "version": "1.0.0",
+  "apiVersion": 6,
+  "entry": "plugin.js",
+  "description": "Anime en español latino y subtitulado en HD por enlace directo HLS (multi-espejo sin servidor).",
+  "author": "EdgarLeonArchuleta19",
+  "hosts": [
+    "animeav1.com",
+    "*.animeav1.com",
+    "player.zilla-networks.com",
+    "tioanime.com",
+    "*.tioanime.com",
+    "voe.sx",
+    "*.voe.sx",
+    "streamtape.com",
+    "*.streamtape.com",
+    "ryderjet.com",
+    "mp4upload.com",
+    "*.mp4upload.com"
+  ],
+  "capabilities": ["search", "episodes", "resolve", "home"],
+  "streamHosts": "any",
+  "browser": false,
+  "categories": ["anime"]
+}
