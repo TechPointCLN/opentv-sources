@@ -125,7 +125,10 @@ async function resolveVideoBuckets(videosObj, pageUrl) {
           : playerUrl;
         if (!embedUrl) continue;
         if (!kino.plugins || typeof kino.plugins.call !== 'function') continue;
-        const resolved = await kino.plugins.call('resolver', 'resolve', [embedUrl]);
+        const resolved = await kino.plugins.call('resolver', 'resolve', {
+          url: embedUrl,
+          referer: pageUrl,
+        });
         const items = Array.isArray(resolved?.streams)
           ? resolved.streams
           : resolved?.url

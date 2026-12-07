@@ -124,7 +124,7 @@ function parseAv1Embeds(html) {
 async function resolveEmbedViaHelper(url, langLabel, serverName) {
   try {
     if (!kino.plugins || typeof kino.plugins.call !== 'function') return [];
-    const res = await kino.plugins.call('resolver', 'resolve', [url]);
+    const res = await kino.plugins.call('resolver', 'resolve', { url });
     const list = Array.isArray(res?.streams) ? res.streams : res?.url ? [res] : [];
     return list
       .filter((s) => s && typeof s.url === 'string' && /^https?:\/\//i.test(s.url))
