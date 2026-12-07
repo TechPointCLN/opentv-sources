@@ -1,0 +1,29 @@
+{
+  "id": "fuentestv",
+  "name": "FuentesTV",
+  "version": "1.0.0",
+  "apiVersion": 6,
+  "entry": "plugin.js",
+  "description": "Películas y series en español latino, castellano y subtitulado en HD por enlace directo.",
+  "author": "EdgarLeonArchuleta19",
+  "hosts": [
+    "www.poseidonhd2.co",
+    "poseidonhd2.co",
+    "player.poseidonhd2.co",
+    "*.poseidonhd2.co",
+    "streamwish.to",
+    "*.streamwish.to",
+    "voe.sx",
+    "*.voe.sx",
+    "vidhide.com",
+    "*.vidhide.com",
+    "filemoon.sx",
+    "*.filemoon.sx",
+    "streamtape.com",
+    "*.streamtape.com"
+  ],
+  "capabilities": ["search", "episodes", "resolve", "home"],
+  "streamHosts": "any",
+  "browser": false,
+  "categories": ["movies", "series"]
+}

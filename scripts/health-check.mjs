@@ -41,7 +41,27 @@ const ok2 = await check('TioAnime fallback search', async () => {
   return 'catalog reachable';
 });
 
-if (!ok1 && !ok2) {
-  console.error('All AnimesTV mirrors failed!');
+const ok3 = await check('FuentesTV (PoseidonHD2) movie + embeds', async () => {
+  const s = await fetch('https://www.poseidonhd2.co/search?q=Inception', { headers: { 'User-Agent': UA } });
+  if (!s.ok) throw new Error(`search HTTP ${s.status}`);
+  const html = await s.text();
+  const nextM = /<script\s+id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/i.exec(html);
+  if (!nextM) throw new Error('missing __NEXT_DATA__');
+  const data = JSON.parse(nextM[1]);
+  const first = data?.props?.pageProps?.movies?.[0];
+  if (!first?.url?.slug) throw new Error('no search hits');
+  const path = first.url.slug.replace(/^movies\//, 'pelicula/');
+  const d = await fetch(`https://www.poseidonhd2.co/${path}`, { headers: { 'User-Agent': UA } });
+  if (!d.ok) throw new Error(`detail HTTP ${d.status}`);
+  const dHtml = await d.text();
+  const dNextM = /<script\s+id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/i.exec(dHtml);
+  const dData = dNextM ? JSON.parse(dNextM[1]) : null;
+  const lat = dData?.props?.pageProps?.thisMovie?.videos?.latino || [];
+  if (!lat.length) throw new Error('no latino servers');
+  return `slug=${path}, ${lat.length} latino servers`;
+});
+
+if ((!ok1 && !ok2) || !ok3) {
+  console.error('Health check failed!');
   process.exit(1);
 }
