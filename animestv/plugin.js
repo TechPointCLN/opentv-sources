@@ -16,7 +16,7 @@ async function fetchText(url, referer) {
   if (!res || res.status < 200 || res.status >= 400) {
     throw new Error(`HTTP ${res ? res.status : 0} ${url}`);
   }
-  return String(res.text || res.body || '');
+  return typeof res.text === 'function' ? await res.text() : String(res.text || res.body || '');
 }
 
 function decodeHtml(s) {
