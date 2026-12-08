@@ -12,16 +12,6 @@
       "recommendedRank": 1
     },
     {
-      "id": "cuevana_pro",
-      "name": "Cuevana Pro",
-      "url": "https://raw.githubusercontent.com/xuper-plugin/kino-plugin-cuevanapro/HEAD/kino-plugin.json",
-      "description": "Catálogo amplio de películas y series en español latino y subtitulado",
-      "category": "directas",
-      "kind": "kino-js",
-      "logo": "https://raw.githubusercontent.com/xuper-plugin/kino-plugin-cuevanapro/HEAD/icon.png",
-      "recommendedRank": 2
-    },
-    {
       "id": "animestv",
       "name": "AnimesTV",
       "url": "https://raw.githubusercontent.com/TechPointCLN/opentv-sources/main/animestv/kino-plugin.json",
@@ -29,7 +19,7 @@
       "category": "directas",
       "kind": "kino-js",
       "logo": "https://raw.githubusercontent.com/TechPointCLN/opentv-sources/main/animestv/icon.png",
-      "recommendedRank": 3
+      "recommendedRank": 2
     },
     {
       "id": "xuper",
@@ -39,7 +29,7 @@
       "category": "directas",
       "kind": "kino-js",
       "logo": "https://opentv-xuper-relay.opentv-xuper-relay.workers.dev/tpX9mK4vR7qW2nL8zB5cH3jP/xuper/icon.png",
-      "recommendedRank": 4
+      "recommendedRank": 3
     },
     {
       "id": "torrentio",
@@ -52,14 +42,22 @@
       "recommendedRank": 4
     },
     {
+      "id": "cuevana_pro",
+      "name": "Cuevana Pro",
+      "url": "https://raw.githubusercontent.com/xuper-plugin/kino-plugin-cuevanapro/HEAD/kino-plugin.json",
+      "description": "Catálogo amplio de películas y series en español latino y subtitulado",
+      "category": "directas",
+      "kind": "kino-js",
+      "logo": "https://raw.githubusercontent.com/xuper-plugin/kino-plugin-cuevanapro/HEAD/icon.png"
+    },
+    {
       "id": "peerflix_es",
       "name": "Peerflix ES",
       "url": "https://addon.peerflix.mov/language=es,en/manifest.json",
       "description": "Películas y series con audio en español latino y castellano primero",
       "category": "torrents",
       "kind": "stremio",
-      "logo": "https://peerflix.mov/static/logo.png",
-      "recommendedRank": 5
+      "logo": "https://peerflix.mov/static/logo.png"
     },
     {
       "id": "notorrent",
