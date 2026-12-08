@@ -32,6 +32,16 @@
       "recommendedRank": 3
     },
     {
+      "id": "xuper",
+      "name": "Xuper TV",
+      "url": "https://opentv-xuper-relay.opentv-xuper-relay.workers.dev/tpX9mK4vR7qW2nL8zB5cH3jP/xuper/kino-plugin.json",
+      "description": "Películas, series y canales en vivo en español latino por enlace directo",
+      "category": "directas",
+      "kind": "kino-js",
+      "logo": "https://opentv-xuper-relay.opentv-xuper-relay.workers.dev/tpX9mK4vR7qW2nL8zB5cH3jP/xuper/icon.png",
+      "recommendedRank": 4
+    },
+    {
       "id": "torrentio",
       "name": "Torrentio",
       "url": "https://torrentio.strem.fun/manifest.json",
