@@ -32,16 +32,6 @@
       "recommendedRank": 3
     },
     {
-      "id": "xuper",
-      "name": "Xuper",
-      "url": "https://raw.githubusercontent.com/EdgarLeonArchuleta19/opentv-sources/main/xuper/kino-plugin.json",
-      "description": "Películas, series y canales en vivo por enlace directo, con catálogo y búsqueda propios",
-      "category": "directas",
-      "kind": "kino-js",
-      "logo": "https://raw.githubusercontent.com/EdgarLeonArchuleta19/opentv-sources/main/xuper/icon.png",
-      "recommendedRank": 6
-    },
-    {
       "id": "torrentio",
       "name": "Torrentio",
       "url": "https://torrentio.strem.fun/manifest.json",
