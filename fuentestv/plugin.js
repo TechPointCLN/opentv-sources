@@ -88,6 +88,25 @@ function prettyServerName(raw) {
   return raw ? raw.charAt(0).toUpperCase() + raw.slice(1) : 'Directo';
 }
 
+function normalizeHeaders(raw, referer) {
+  const out = {};
+  if (Array.isArray(raw)) {
+    for (const h of raw) {
+      if (h && typeof h.name === 'string' && typeof h.value === 'string') {
+        out[h.name] = h.value;
+      }
+    }
+  } else if (raw && typeof raw === 'object') {
+    for (const [k, v] of Object.entries(raw)) {
+      if (typeof v === 'string') out[k] = v;
+    }
+  }
+  if (typeof referer === 'string' && referer && !out.Referer && !out.referer) {
+    out.Referer = referer;
+  }
+  return out;
+}
+
 async function resolveVideoBuckets(videosObj, pageUrl) {
   const buckets = [
     ['latino', 'Latino'],
@@ -142,8 +161,8 @@ async function resolveVideoBuckets(videosObj, pageUrl) {
             url: s.url,
             label: `${langLabel} · ${prettyServerName(serverName)}`,
             quality: s.quality || entry?.quality || '1080p',
-            mime: s.mime || (/\.m3u8/i.test(s.url) ? 'application/vnd.apple.mpegurl' : ''),
-            headers: s.headers || {},
+            mime: s.mime || (/\.m3u8/i.test(s.url) ? 'application/vnd.apple.mpegurl' : /\.mp4/i.test(s.url) ? 'video/mp4' : ''),
+            headers: normalizeHeaders(s.headers, s.referer),
           });
           foundInLang++;
         }
