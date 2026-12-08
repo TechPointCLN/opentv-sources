@@ -121,6 +121,25 @@ function parseAv1Embeds(html) {
   return result;
 }
 
+function normalizeHeaders(raw, referer) {
+  const out = {};
+  if (Array.isArray(raw)) {
+    for (const h of raw) {
+      if (h && typeof h.name === 'string' && typeof h.value === 'string') {
+        out[h.name] = h.value;
+      }
+    }
+  } else if (raw && typeof raw === 'object') {
+    for (const [k, v] of Object.entries(raw)) {
+      if (typeof v === 'string') out[k] = v;
+    }
+  }
+  if (typeof referer === 'string' && referer && !out.Referer && !out.referer) {
+    out.Referer = referer;
+  }
+  return out;
+}
+
 async function resolveEmbedViaHelper(url, langLabel, serverName, referer) {
   try {
     if (!kino.plugins || typeof kino.plugins.call !== 'function') return [];
@@ -131,10 +150,10 @@ async function resolveEmbedViaHelper(url, langLabel, serverName, referer) {
       .filter((s) => s && typeof s.url === 'string' && /^https?:\/\//i.test(s.url))
       .map((s) => ({
         url: s.url,
-        label: `${langLabel} · ${serverName}`,
+        label: `${langLabel} · ${serverName}${s.kind === 'mp4' ? ' MP4' : ' HLS'}`,
         quality: s.quality || '1080p',
-        mime: s.mime || (/\.m3u8/i.test(s.url) ? 'application/vnd.apple.mpegurl' : ''),
-        headers: s.headers || {},
+        mime: s.mime || (/\.m3u8/i.test(s.url) ? 'application/vnd.apple.mpegurl' : /\.mp4/i.test(s.url) ? 'video/mp4' : ''),
+        headers: normalizeHeaders(s.headers, s.referer),
       }));
   } catch {
     return [];
