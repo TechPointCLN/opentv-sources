@@ -4,11 +4,11 @@
     {
       "id": "fuentestv",
       "name": "FuentesTV",
-      "url": "https://raw.githubusercontent.com/EdgarLeonArchuleta19/opentv-sources/main/fuentestv/kino-plugin.json",
+      "url": "https://raw.githubusercontent.com/TechPointCLN/opentv-sources/main/fuentestv/kino-plugin.json",
       "description": "Películas y series en español latino, castellano y subtitulado en HD por enlace directo",
       "category": "directas",
       "kind": "kino-js",
-      "logo": "https://raw.githubusercontent.com/EdgarLeonArchuleta19/opentv-sources/main/fuentestv/icon.png",
+      "logo": "https://raw.githubusercontent.com/TechPointCLN/opentv-sources/main/fuentestv/icon.png",
       "recommendedRank": 1
     },
     {
@@ -24,11 +24,11 @@
     {
       "id": "animestv",
       "name": "AnimesTV",
-      "url": "https://raw.githubusercontent.com/EdgarLeonArchuleta19/opentv-sources/main/animestv/kino-plugin.json",
+      "url": "https://raw.githubusercontent.com/TechPointCLN/opentv-sources/main/animestv/kino-plugin.json",
       "description": "Anime en español latino y subtitulado en HD por enlace directo HLS",
       "category": "directas",
       "kind": "kino-js",
-      "logo": "https://raw.githubusercontent.com/EdgarLeonArchuleta19/opentv-sources/main/animestv/icon.png",
+      "logo": "https://raw.githubusercontent.com/TechPointCLN/opentv-sources/main/animestv/icon.png",
       "recommendedRank": 3
     },
     {

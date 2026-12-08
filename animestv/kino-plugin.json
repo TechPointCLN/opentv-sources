@@ -6,7 +6,7 @@
   "entry": "plugin.js",
   "icon": "icon.png",
   "description": "Anime en español latino y subtitulado en HD por enlace directo HLS (multi-espejo sin servidor).",
-  "author": "EdgarLeonArchuleta19",
+  "author": "TechPointCLN",
   "hosts": [
     "animeav1.com",
     "*.animeav1.com",
