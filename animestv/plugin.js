@@ -121,10 +121,11 @@ function parseAv1Embeds(html) {
   return result;
 }
 
-async function resolveEmbedViaHelper(url, langLabel, serverName) {
+async function resolveEmbedViaHelper(url, langLabel, serverName, referer) {
   try {
     if (!kino.plugins || typeof kino.plugins.call !== 'function') return [];
-    const res = await kino.plugins.call('resolver', 'resolve', { url });
+    const payload = referer ? { url, referer } : { url };
+    const res = await kino.plugins.call('resolver', 'resolve', payload);
     const list = Array.isArray(res?.streams) ? res.streams : res?.url ? [res] : [];
     return list
       .filter((s) => s && typeof s.url === 'string' && /^https?:\/\//i.test(s.url))
@@ -140,45 +141,67 @@ async function resolveEmbedViaHelper(url, langLabel, serverName) {
   }
 }
 
+async function probeZillaM3u8(id) {
+  const m3u8Url = `https://player.zilla-networks.com/m3u8/${id}`;
+  const headers = { Referer: 'https://player.zilla-networks.com/', 'User-Agent': UA };
+  try {
+    const res = await kino.fetch(m3u8Url, { headers, timeoutMs: 6000 });
+    if (!res || res.status < 200 || res.status >= 300) return null;
+    const text = typeof res.text === 'function' ? await res.text() : String(res.text || res.body || '');
+    const segM = /#EXT-X-MAP:URI="([^"]+)"/.exec(text) || /^(https?:\/\/[^\s]+)$/m.exec(text);
+    if (!segM) return null;
+    const segRes = await kino.fetch(segM[1], { headers, timeoutMs: 6000 });
+    if (!segRes || segRes.status < 200 || segRes.status >= 300) return null;
+    return { url: m3u8Url, headers };
+  } catch {
+    return null;
+  }
+}
+
 async function resolveAv1Episode(slug, epNum) {
   const epUrl = `${AV1}/media/${slug}/${epNum}`;
   const html = await fetchText(epUrl, `${AV1}/media/${slug}`);
   const embeds = parseAv1Embeds(html);
   const streams = [];
 
-  // 1. Instant direct HLS via Zilla-Networks (0 extra HTTP calls!): DUB (Latino) first, then SUB (Español).
+  // 1. Resolve reliable direct hosts first (Voe / VidHide / StreamTape / Filemoon / StreamWish / MP4Upload / Byse).
+  // Try both DUB (Latino) and SUB (Español), taking the first working stream per language for speed.
   for (const [bucket, langLabel] of [
     ['DUB', 'Latino'],
     ['SUB', 'Sub Español'],
   ]) {
+    let foundForBucket = 0;
     for (const item of embeds[bucket]) {
-      const zillaM = /^https?:\/\/player\.zilla-networks\.com\/play\/([a-f0-9]+)/i.exec(item.url);
-      if (zillaM) {
-        streams.push({
-          url: `https://player.zilla-networks.com/m3u8/${zillaM[1]}`,
-          label: `${langLabel} · HLS Directo`,
-          quality: '1080p',
-          mime: 'application/vnd.apple.mpegurl',
-          headers: {
-            Referer: 'https://player.zilla-networks.com/',
-            'User-Agent': UA,
-          },
-        });
+      if (!/voe|vidhide|streamtape|filemoon|streamwish|mp4upload|byse/i.test(item.server + ' ' + item.url)) continue;
+      const resolved = await resolveEmbedViaHelper(item.url, langLabel, item.server, epUrl);
+      for (const s of resolved) {
+        streams.push(s);
+        foundForBucket += 1;
       }
+      if (foundForBucket >= 1) break;
     }
   }
 
-  // 2. If no instant Zilla HLS was present, try fast resolver hosts (Voe / VidHide / StreamTape).
+  // 2. Fallback to Zilla-Networks HLS ONLY if its segments actually pass HTTP 200 (not Cloudflare 403).
   if (streams.length === 0) {
     for (const [bucket, langLabel] of [
       ['DUB', 'Latino'],
       ['SUB', 'Sub Español'],
     ]) {
       for (const item of embeds[bucket]) {
-        if (!/voe|vidhide|streamtape|filemoon|streamwish/i.test(item.server)) continue;
-        const resolved = await resolveEmbedViaHelper(item.url, langLabel, item.server);
-        for (const s of resolved) streams.push(s);
-        if (streams.length >= 2) break;
+        const zillaM = /^https?:\/\/player\.zilla-networks\.com\/play\/([a-f0-9]+)/i.exec(item.url);
+        if (!zillaM) continue;
+        const ok = await probeZillaM3u8(zillaM[1]);
+        if (ok) {
+          streams.push({
+            url: ok.url,
+            label: `${langLabel} · HLS Directo`,
+            quality: '1080p',
+            mime: 'application/vnd.apple.mpegurl',
+            headers: ok.headers,
+          });
+          break;
+        }
       }
     }
   }
