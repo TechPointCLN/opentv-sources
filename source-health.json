@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-07",
+  "hints": {
+    "movie_recent": ["notorrent", "fuentestv", "cuevana-pro", "torrentio", "torrentsdb"],
+    "movie_classic": ["torrentio", "notorrent", "fuentestv", "cuevana-pro", "torrentsdb", "peerflix"],
+    "series": ["notorrent", "fuentestv", "cuevana-pro", "torrentio", "torrentsdb"],
+    "anime": ["animestv", "animeav1", "torrentio", "notorrent", "torrentsdb"],
+    "kids": ["notorrent", "fuentestv", "cuevana-pro", "torrentio", "torrentsdb"]
+  },
+  "degraded": ["animes", "framextv", "pelispedia", "sololatino", "cinehd-plus", "cncverse", "serieskao", "pelispanda"],
+  "disabled": []
+}
